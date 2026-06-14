@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="results">
+  <div class="results__content">
+    {{ range (.Paginate (.Pages.GroupByDate "2006-01")).PageGroups }}
+    <div class="result" role="group">
+      {{ $month := printf "%s-01" .Key }}
+      <h2 class="result__title">{{ $month | time.Format "January 2006" }}</h2>
+      {{ range .Pages }}
+        {{ partial "archive-item.html" . }}
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ partial "pagination.html" . }}
+{{ end }}

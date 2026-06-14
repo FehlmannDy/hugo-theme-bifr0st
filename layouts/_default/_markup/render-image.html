@@ -1,0 +1,8 @@
+{{/* Standard Markdown images inherit the iTheme rendering + WebP optimization.
+     The optional title `![alt](src "caption")` becomes the centered caption. */}}
+{{ partial "image.html" (dict
+  "page" .Page
+  "src" .Destination
+  "alt" .Text
+  "caption" (.Title | default .Text)
+  "style" "center") }}

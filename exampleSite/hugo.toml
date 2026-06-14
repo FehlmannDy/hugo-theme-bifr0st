@@ -1,0 +1,45 @@
+baseURL = '/'
+languageCode = 'fr'
+defaultContentLanguage = 'fr'
+title = "Bifr0st"
+theme = 'bifr0st'
+themesDir = '../..'
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = 'tags'
+
+[markup]
+  [markup.highlight]
+    style = 'github'
+    noClasses = true
+    lineNos = false
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[params]
+  description = "Blog & portfolio — thème Hugo à deux facettes"
+  defaultCover = 'img/default-cover.png'
+  email = 'JohnDoe@gmail.com'
+
+  [params.pro]
+    headline = "John Doe, Développeur"
+    tagline = "Je conçois des outils web simples, rapides et soignés."
+
+  [params.reactions]
+    enabled = true
+    provider = 'local'   # 'local' (localStorage, démo) ou 'lyket' (compteurs partagés)
+    # lyketApiKey = 'pt_xxx'  # clé publique Lyket si provider = 'lyket'
+
+  [[params.socialMedia]]
+    name = 'GitHub'
+    url = 'https://github.com/'
+  [[params.socialMedia]]
+    name = 'LinkedIn'
+    url = 'https://linkedin.com/'
+
+  [[params.blogroll]]
+    name = 'Hugo'
+    url = 'https://gohugo.io/'

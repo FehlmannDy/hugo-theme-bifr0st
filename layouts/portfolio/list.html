@@ -1,0 +1,27 @@
+{{ define "main" }}
+<main class="main df-portfolio">
+  <div class="section-content">
+    <h1 class="section-head">{{ .Title }}</h1>
+    {{ with .Content }}<div class="df-portfolio__intro">{{ . }}</div>{{ end }}
+
+    {{/* Filters: union of the tech stacks across all projects */}}
+    {{ $techs := slice }}
+    {{ range .Pages }}{{ range .Params.techs }}{{ $techs = $techs | append . }}{{ end }}{{ end }}
+    {{ $techs = sort (uniq $techs) }}
+    {{ with $techs }}
+    <div class="df-filters" role="toolbar" aria-label="{{ i18n "filterByTech" }}">
+      <button class="df-chip df-chip--filter is-active" type="button" data-filter="*">{{ i18n "all" }}</button>
+      {{ range . }}
+      <button class="df-chip df-chip--filter" type="button" data-filter="{{ . }}">{{ . }}</button>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <div class="df-cards" id="df-project-grid">
+      {{ range .Pages }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ end }}

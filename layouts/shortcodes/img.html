@@ -1,0 +1,8 @@
+{{/* Styled image: parameters src, alt, caption, link, style = center | full | card. */}}
+{{ partial "image.html" (dict
+  "page" .Page
+  "src" (.Get "src")
+  "alt" (.Get "alt")
+  "caption" (.Get "caption")
+  "link" (.Get "link")
+  "style" (.Get "style" | default "center")) }}

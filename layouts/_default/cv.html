@@ -1,0 +1,60 @@
+{{ define "main" }}
+<main class="main df-cv">
+  <div class="section-content">
+    <div class="df-cv__header">
+      <h1 class="section-head">{{ .Title }}</h1>
+      {{ with .Params.pdf }}
+      <a href="{{ . | relURL }}" class="df-btn df-btn--primary" download>⬇ {{ i18n "downloadCV" }}</a>
+      {{ end }}
+    </div>
+    {{ with .Content }}<div class="df-cv__intro">{{ . }}</div>{{ end }}
+
+    {{ with .Params.experiences }}
+    <h2 class="df-cv__section-title">{{ i18n "experience" }}</h2>
+    <ol class="df-timeline">
+      {{ range . }}
+      <li class="df-timeline__item">
+        <div class="df-timeline__period">{{ .start }} — {{ .end }}</div>
+        <div class="df-timeline__content">
+          <h3 class="df-timeline__role">{{ .role }}</h3>
+          <div class="df-timeline__org">{{ .company }}</div>
+          {{ with .details }}<p class="df-timeline__details">{{ . | markdownify }}</p>{{ end }}
+          {{ with .skills }}
+          <div class="df-card__tags">{{ range . }}<span class="df-chip">{{ . }}</span>{{ end }}</div>
+          {{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+    {{ end }}
+
+    {{ with .Params.education }}
+    <h2 class="df-cv__section-title">{{ i18n "education" }}</h2>
+    <ol class="df-timeline">
+      {{ range . }}
+      <li class="df-timeline__item">
+        <div class="df-timeline__period">{{ .year }}</div>
+        <div class="df-timeline__content">
+          <h3 class="df-timeline__role">{{ .degree }}</h3>
+          <div class="df-timeline__org">{{ .school }}</div>
+          {{ with .details }}<p class="df-timeline__details">{{ . | markdownify }}</p>{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+    {{ end }}
+
+    {{ with .Params.skills }}
+    <h2 class="df-cv__section-title">{{ i18n "skills" }}</h2>
+    <div class="df-skills">
+      {{ range . }}
+      <div class="df-skills__group">
+        <h3 class="df-skills__name">{{ .name }}</h3>
+        <div class="df-card__tags">{{ range .items }}<span class="df-chip">{{ . }}</span>{{ end }}</div>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

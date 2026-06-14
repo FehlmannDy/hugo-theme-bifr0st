@@ -1,0 +1,20 @@
+{{/* Portfolio project card (iTheme "Card" style: slight zoom on hover). */}}
+<a href="{{ .RelPermalink }}" class="df-card" data-tags="{{ delimit (.Params.techs | default slice) "," }}">
+  <div class="df-card__media">
+    {{- $cover := .Params.cover | default site.Params.defaultCover -}}
+    {{- $img := .Resources.GetMatch $cover -}}
+    {{- if $img -}}
+      {{- $thumb := $img.Fill "600x400 webp q85" -}}
+      <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}" width="600" height="400" loading="lazy" decoding="async" />
+    {{- else -}}
+      <img src="{{ $cover | relURL }}" alt="{{ .Title }}" loading="lazy" decoding="async" />
+    {{- end -}}
+  </div>
+  <div class="df-card__body">
+    <h3 class="df-card__title">{{ .Title }}</h3>
+    {{ with .Description }}<p class="df-card__desc">{{ . }}</p>{{ end }}
+    <div class="df-card__tags">
+      {{ range .Params.techs }}<span class="df-chip">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+</a>

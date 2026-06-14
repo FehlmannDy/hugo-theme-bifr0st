@@ -1,0 +1,11 @@
+name = "Bifr0st"
+license = "GPL-3.0"
+licenselink = "https://www.gnu.org/licenses/gpl-3.0.html"
+description = "Dual-experience Hugo theme (Passion / Pro) inherited from the iTheme design (Apple Newsroom)."
+homepage = "https://example.com"
+tags = ["blog", "portfolio", "cv", "responsive", "apple"]
+features = ["dual mode", "mermaid", "code copy", "webp", "reactions", "portfolio filter"]
+min_version = "0.126.0"
+
+[author]
+  name = "Dylan"

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html class="js no-touch progressive-image no-reduced-motion progressive" lang="{{ .Site.Language.Lang }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="{{ if .IsPage }}page-article{{ else }}page-landing{{ end }}">
+    {{/* Double Face: applied before any render to avoid the mode flash (FOUC).
+         Priority: URL parameter > localStorage > passion (default). */}}
+    <script>
+      (function () {
+        var mode = new URLSearchParams(location.search).get("mode");
+        if (mode !== "pro" && mode !== "passion") {
+          mode = localStorage.getItem("df-mode") || "passion";
+        }
+        localStorage.setItem("df-mode", mode);
+        document.body.classList.add("mode-" + mode);
+      })();
+    </script>
+    <header>
+      {{ partialCached "header.html" . .Site.Language.Lang }}
+    </header>
+    {{ block "main" . }}{{ end }}
+    {{ partialCached "footer.html" . .Site.Language.Lang }}
+
+    {{/* Mermaid: loaded only if the page contains a diagram (shortcode) */}}
+    {{ if .Store.Get "hasMermaid" }}
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({ startOnLoad: false, theme: "base", themeVariables: {
+        primaryColor: "#f5f5f7", primaryTextColor: "#1d1d1f", primaryBorderColor: "#d2d2d7",
+        lineColor: "#6e6e73", fontFamily: '"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif'
+      }});
+      document.querySelectorAll(".df-mermaid").forEach(function (el) {
+        mermaid.run({ nodes: [el], suppressErrors: true });
+      });
+    </script>
+    {{ end }}
+
+    {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  </body>
+</html>

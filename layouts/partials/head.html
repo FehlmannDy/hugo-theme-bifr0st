@@ -1,0 +1,19 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="{{ "img/favicon.ico" | relURL }}">
+
+{{ with .Site.Params.keyword }}<meta name="keyword" content="{{ . }}">{{ end }}
+{{ with .Description | default .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+
+{{- template "_internal/opengraph.html" . -}}
+
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{/* CSS: iTheme base + Double Face layer, concatenated and minified into a single file */}}
+{{ $global := resources.Get "css/global.css" }}
+{{ $itheme := resources.Get "css/itheme-custom.css" }}
+{{ $df := resources.Get "css/double-face.css" }}
+{{ $css := slice $global $itheme $df | resources.Concat "css/bundle.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

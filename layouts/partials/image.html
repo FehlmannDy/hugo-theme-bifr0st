@@ -1,0 +1,40 @@
+{{/* Unified image rendering, iTheme look (thin border, soft shadow, centered caption).
+     Args: page, src, alt, caption, style (center|full|card), link (optional).
+     If the image is a Page Bundle resource: automatic resizing + WebP. */}}
+{{- $style := .style | default "center" -}}
+{{- $alt := .alt | default (.caption | default "") -}}
+{{- $img := "" -}}
+{{- with .page -}}
+  {{- $img = .Resources.GetMatch $.src -}}
+{{- end -}}
+
+{{- $widths := dict "center" (slice 720 1440) "full" (slice 980 1960) "card" (slice 480 960) -}}
+{{- $sizes := dict "center" "(max-width: 768px) 92vw, 720px" "full" "100vw" "card" "(max-width: 768px) 92vw, 480px" -}}
+
+<figure class="df-figure df-figure--{{ $style }}">
+  {{- with .link }}<a href="{{ . }}" class="df-figure__link">{{ end -}}
+  {{- if and $img (ne $img.MediaType.SubType "svg") (ne $img.MediaType.SubType "gif") -}}
+    {{- $set := slice -}}
+    {{- range $w := index $widths $style -}}
+      {{- if le $w $img.Width -}}
+        {{- $v := $img.Resize (printf "%dx webp q85" $w) -}}
+        {{- $set = $set | append (printf "%s %dw" $v.RelPermalink $v.Width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $main := $img -}}
+    {{- $maxW := index (index $widths $style) 0 -}}
+    {{- if gt $img.Width $maxW -}}
+      {{- $main = $img.Resize (printf "%dx webp q85" $maxW) -}}
+    {{- else -}}
+      {{- $main = $img.Process "webp q85" -}}
+    {{- end -}}
+    <img class="df-figure__img" src="{{ $main.RelPermalink }}"
+         {{ with delimit $set ", " }}srcset="{{ . }}" sizes="{{ index $sizes $style }}"{{ end }}
+         width="{{ $main.Width }}" height="{{ $main.Height }}"
+         alt="{{ $alt }}" loading="lazy" decoding="async" />
+  {{- else -}}
+    <img class="df-figure__img" src="{{ .src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
+  {{- end -}}
+  {{- if .link }}</a>{{ end -}}
+  {{- with .caption }}<figcaption class="df-figure__caption">{{ . | markdownify }}</figcaption>{{ end -}}
+</figure>

@@ -1,0 +1,5 @@
+{{/* Mermaid diagram, library loaded only on the pages that use it. */}}
+{{ .Page.Store.Set "hasMermaid" true }}
+<div class="df-mermaid-wrapper component component-content" style="text-align: {{ .Get "align" | default "center" }};">
+  <pre class="df-mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
+</div>

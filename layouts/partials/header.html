@@ -1,0 +1,31 @@
+<nav class="nav">
+  <div class="nav-wrapper">
+    <div class="nav-content-wrapper">
+      <div class="nav-content">
+        <a href="{{ "" | relURL }}" class="nav-title">{{ .Site.Title }}</a>
+        <div class="nav-menu">
+          <div class="nav-item-wrapper df-passion-only">
+            <a href="{{ "posts" | relURL }}" class="nav-item-content">{{ i18n "posts" }}</a>
+          </div>
+          <div class="nav-item-wrapper df-pro-only">
+            <a href="{{ "portfolio" | relURL }}" class="nav-item-content">{{ i18n "portfolio" }}</a>
+          </div>
+          <div class="nav-item-wrapper df-pro-only">
+            <a href="{{ "cv" | relURL }}" class="nav-item-content">{{ i18n "cv" }}</a>
+          </div>
+          {{- if .Site.GetPage "about" }}
+          <div class="nav-item-wrapper">
+            <a href="{{ "about" | relURL }}" class="nav-item-content">{{ i18n "about" }}</a>
+          </div>
+          {{- end }}
+          <button id="df-toggle" class="df-toggle" type="button"
+                  title="{{ i18n "switchMode" }}" aria-label="{{ i18n "switchMode" }}">
+            <span class="df-toggle__label df-toggle__label--passion">{{ i18n "modePassion" }}</span>
+            <span class="df-toggle__track"><span class="df-toggle__thumb"></span></span>
+            <span class="df-toggle__label df-toggle__label--pro">{{ i18n "modePro" }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

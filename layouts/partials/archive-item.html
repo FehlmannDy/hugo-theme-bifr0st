@@ -1,0 +1,18 @@
+{{/* Archive row inherited from iTheme, with optimized WebP thumbnail. */}}
+{{- $cover := .Params.cover | default site.Params.defaultCover -}}
+{{- $src := $cover -}}
+{{- with .Resources.GetMatch $cover -}}
+  {{- $src = (.Fill "590x394 webp q85").RelPermalink -}}
+{{- end -}}
+<a href="{{ .RelPermalink }}" class="result__item row-anchor" aria-label="{{ .Title }}">
+  <picture class="viewport-picture">
+    <img class="viewport-image" src="{{ $src }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  </picture>
+  <div class="item__content">
+    <p class="item__category category_update">
+      {{ with .Params.tags }}{{ index . 0 }}{{ end }}
+    </p>
+    <h3 class="item__headline">{{ .Title }}</h3>
+    <p class="item__date">{{ .Date | time.Format ":date_long" }}</p>
+  </div>
+</a>

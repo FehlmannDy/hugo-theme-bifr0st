@@ -1,0 +1,98 @@
+[posts]
+other = "Blog"
+
+[portfolio]
+other = "Portfolio"
+
+[cv]
+other = "CV"
+
+[about]
+other = "À propos"
+
+[latestArticles]
+other = "Derniers articles"
+
+[featuredProjects]
+other = "Projets phares"
+
+[seePortfolio]
+other = "Voir le portfolio"
+
+[seeCV]
+other = "Voir le CV"
+
+[downloadCV]
+other = "Télécharger le CV (PDF)"
+
+[experience]
+other = "Expériences"
+
+[education]
+other = "Formation"
+
+[skills]
+other = "Compétences"
+
+[project]
+other = "Projet"
+
+[sourceCode]
+other = "Code source"
+
+[liveDemo]
+other = "Démo"
+
+[filterByTech]
+other = "Filtrer par technologie"
+
+[all]
+other = "Tous"
+
+[switchMode]
+other = "Basculer entre les modes Passion et Pro"
+
+[modePassion]
+other = "Passion"
+
+[modePro]
+other = "Pro"
+
+[copy]
+other = "Copier"
+
+[copied]
+other = "Copié !"
+
+[copyCode]
+other = "Copier le code"
+
+[reactionsLabel]
+other = "Cet article vous a plu ?"
+
+[socialMedia]
+other = "Réseaux sociaux"
+
+[related]
+other = "Liens"
+
+[pagination]
+other = "Pagination"
+
+[prevPage]
+other = "Page précédente"
+
+[nextPage]
+other = "Page suivante"
+
+[emailLabel]
+other = "Email :"
+
+[of]
+other = "sur"
+
+[notFound]
+other = "Cette page n'existe pas (ou plus)."
+
+[backHome]
+other = "Retour à l'accueil"

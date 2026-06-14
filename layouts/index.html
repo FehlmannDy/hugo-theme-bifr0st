@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{/* ===== HOBBY PAGE: chronological blog feed ===== */}}
+<section class="everydayfeed df-passion-only">
+  <div class="section-content">
+    <h2 class="section-head">{{ i18n "latestArticles" }}</h2>
+    {{ $posts := where .Site.RegularPages "Section" "posts" }}
+    <ul role="list" class="section-tiles">
+      {{ range first 1 $posts }}
+        {{ partial "tile.html" (dict "context" . "level" 1) }}
+      {{ end }}
+      {{ range first 4 (after 1 $posts) }}
+        {{ partial "tile.html" (dict "context" . "level" 2) }}
+      {{ end }}
+      {{ range first 6 (after 5 $posts) }}
+        {{ partial "tile.html" (dict "context" . "level" 3) }}
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+{{/* ===== PRO PAGE: Resume and projects ===== */}}
+<section class="df-pro-home df-pro-only">
+  <div class="section-content">
+    <div class="df-pro-hero">
+      <h1 class="df-pro-hero__title">{{ site.Params.pro.headline | default site.Title }}</h1>
+      {{ with site.Params.pro.tagline }}<p class="df-pro-hero__tagline">{{ . }}</p>{{ end }}
+      <div class="df-pro-hero__actions">
+        <a href="{{ "portfolio" | relURL }}" class="df-btn df-btn--primary">{{ i18n "seePortfolio" }}</a>
+        <a href="{{ "cv" | relURL }}" class="df-btn">{{ i18n "seeCV" }}</a>
+      </div>
+    </div>
+
+    {{ $projects := where .Site.RegularPages "Section" "portfolio" }}
+    {{ with first 3 $projects }}
+    <h2 class="section-head">{{ i18n "featuredProjects" }}</h2>
+    <div class="df-cards">
+      {{ range . }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

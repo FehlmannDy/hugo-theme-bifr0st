@@ -1,0 +1,16 @@
+{{/* Emoji reactions bar (LinkedIn style), no comments.
+     provider = "lyket" (shared counters via lyket.dev) or "local" (localStorage, demo). */}}
+{{- $provider := site.Params.reactions.provider | default "local" -}}
+{{- $emojis := site.Params.reactions.emojis | default (slice "👍" "❤️" "💡") -}}
+<div class="df-reactions component component-content"
+     data-provider="{{ $provider }}"
+     {{ with site.Params.reactions.lyketApiKey }}data-lyket-key="{{ . }}"{{ end }}
+     data-page-id="{{ .File.ContentBaseName | urlize }}">
+  <span class="df-reactions__label">{{ i18n "reactionsLabel" }}</span>
+  {{ range $emojis }}
+  <button class="df-reaction" type="button" data-emoji="{{ . }}">
+    <span class="df-reaction__emoji">{{ . }}</span>
+    <span class="df-reaction__count">0</span>
+  </button>
+  {{ end }}
+</div>

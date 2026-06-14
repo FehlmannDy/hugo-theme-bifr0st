@@ -1,0 +1,14 @@
+{{/* Code block: Chroma + language label + copy button.
+     Line highlighting goes through the fence attributes: ```go {hl_lines="2-4"} */}}
+{{- $lang := .Type | default "text" -}}
+<div class="df-code component component-content">
+  <div class="df-code__header">
+    <span class="df-code__lang">{{ $lang }}</span>
+    <button class="df-code__copy" type="button" data-copied="{{ i18n "copied" }}" aria-label="{{ i18n "copyCode" }}">{{ i18n "copy" }}</button>
+  </div>
+  {{- if transform.CanHighlight $lang -}}
+    {{ highlight (strings.TrimRight "\n" .Inner) $lang .Options }}
+  {{- else -}}
+    <pre class="chroma"><code>{{ .Inner }}</code></pre>
+  {{- end -}}
+</div>

@@ -1,0 +1,35 @@
+<div class="footer-main">
+  <div class="content-body footer-wraper">
+    <div class="footer-box">
+      <div class="foot-nav">
+        <div class="foot-nav-items">
+          <div class="item">
+            <div class="logo">{{ .Site.Title }}</div>
+            {{ with site.Params.email }}
+            <div class="email">{{ i18n "emailLabel" }} <a href="mailto:{{ . }}">{{ . }}</a></div>
+            {{ end }}
+          </div>
+          {{ with site.Params.socialMedia }}
+          <div class="item community">
+            <div class="item-title">{{ i18n "socialMedia" }}</div>
+            {{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+          </div>
+          {{ end }}
+          {{ with site.Params.blogroll }}
+          <div class="item resources">
+            <div class="item-title">{{ i18n "related" }}</div>
+            {{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="item copyright">
+          &copy; {{ now.Format "2006" }} {{ .Site.Title }} ·
+          Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> &
+          <a href="https://github.com/floyd-li/hugo-theme-itheme" target="_blank" rel="noopener">iTheme</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

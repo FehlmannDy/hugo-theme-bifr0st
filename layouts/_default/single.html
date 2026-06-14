@@ -1,0 +1,43 @@
+{{ define "main" }}
+<main id="main" class="main">
+  <section>
+    <article class="article">
+      <div class="article-header">
+        <div class="category component">
+          <div class="component-content">
+            <div class="category-eyebrow">
+              <span class="category-eyebrow__category category_original">
+                {{ with .Params.tags }}{{ index . 0 }}{{ end }}
+              </span>
+              <span class="category-eyebrow__date">{{ .Date | time.Format ":date_long" }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="pagetitle component">
+          <div class="component-content">
+            <h1 class="hero-headline">{{ .Title }}</h1>
+          </div>
+        </div>
+        {{ with .Description }}
+        <div class="component article-subhead">
+          <div class="component-content">{{ . }}</div>
+        </div>
+        {{ end }}
+        <div class="tagssheet component">
+          <div class="component-content">
+            {{ range .Params.tags }}
+            <a href="{{ printf "tags/%s" . | urlize | relURL }}" class="tag">{{ . }}</a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+      <div class="pagebody">
+        {{ .Content }}
+      </div>
+      {{ if and (eq .Section "posts") site.Params.reactions.enabled }}
+      {{ partial "reactions.html" . }}
+      {{ end }}
+    </article>
+  </section>
+</main>
+{{ end }}

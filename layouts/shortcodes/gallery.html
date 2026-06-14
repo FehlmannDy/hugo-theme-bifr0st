@@ -1,0 +1,15 @@
+{{/* Page Bundle image grid, clickable WebP thumbnails.
+     Parameter: match (glob pattern, e.g. "gallery/...") */}}
+{{- $match := .Get "match" | default "*" -}}
+<div class="df-gallery component">
+  {{- range .Page.Resources.Match $match -}}
+    {{- if eq .ResourceType "image" -}}
+      {{- $thumb := .Fill "600x450 webp q80" -}}
+      <a href="{{ .RelPermalink }}" class="df-gallery__item" target="_blank" rel="noopener">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}"
+             width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
+             loading="lazy" decoding="async" />
+      </a>
+    {{- end -}}
+  {{- end -}}
+</div>

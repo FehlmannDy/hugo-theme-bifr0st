@@ -1,0 +1,29 @@
+{{/* Article tile inherited from iTheme. Args: context (the page), level (1=hero, 2=2up, 3=3up). */}}
+{{- $itemClass := "item-3up" -}}
+{{- $tileClass := "tile-3up" -}}
+{{- if eq .level 1 -}}{{- $itemClass = "item-hero" -}}{{- $tileClass = "tile-hero" -}}
+{{- else if eq .level 2 -}}{{- $itemClass = "item-2up" -}}{{- $tileClass = "tile-2up" -}}{{- end -}}
+<li role="listitem" class="tile-item {{ $itemClass }}">
+  <a href="{{ .context.RelPermalink }}" class="tile {{ $tileClass }}">
+    <div class="tile__media" aria-hidden="true">
+      {{- $cover := .context.Params.cover | default site.Params.defaultCover -}}
+      {{- $img := .context.Resources.GetMatch $cover -}}
+      {{- if $img -}}
+        {{- $w := cond (eq .level 1) 1200 600 -}}
+        {{- if gt $img.Width $w }}{{ $img = $img.Resize (printf "%dx webp q85" $w) }}{{ end -}}
+        <img class="cover image image-loaded" src="{{ $img.RelPermalink }}" alt="{{ .context.Title }}" loading="lazy" decoding="async" />
+      {{- else -}}
+        <img class="cover image image-loaded" src="{{ $cover | relURL }}" alt="{{ .context.Title }}" loading="lazy" decoding="async" />
+      {{- end -}}
+    </div>
+    <div class="tile__description" aria-hidden="true">
+      <div class="tile__head">
+        <div class="tile__category">
+          {{ with .context.Params.tags }}{{ index . 0 }}{{ end }}
+        </div>
+        <div class="tile__headline">{{ .context.Title }}</div>
+      </div>
+      <div class="tile__timestamp">{{ .context.Date | time.Format ":date_long" }}</div>
+    </div>
+  </a>
+</li>
