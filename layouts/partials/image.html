@@ -36,5 +36,5 @@
     <img class="df-figure__img" src="{{ .src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async" />
   {{- end -}}
   {{- if .link }}</a>{{ end -}}
-  {{- with .caption }}<figcaption class="df-figure__caption">{{ . | markdownify }}</figcaption>{{ end -}}
+  {{- with .caption }}<figcaption class="df-figure__caption">{{ . }}</figcaption>{{ end -}}
 </figure>
