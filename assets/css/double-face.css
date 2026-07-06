@@ -142,6 +142,7 @@ body.mode-pro .df-toggle__thumb { transform: translateX(16px); }
   padding: 6px 14px;
   background: #f0f0f3;
   border-bottom: 1px solid var(--df-border);
+  color: #343436;
 }
 .df-code__lang {
   font-family: "SF Mono", monaco, "Roboto Mono", monospace;
