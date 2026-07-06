@@ -180,7 +180,7 @@ body.mode-pro .df-toggle__thumb { transform: translateX(16px); }
 
 /* Inline code */
 .pagebody code:not(.chroma code) {
-  background: #f0f0f3;
+  background: #343436;
   border-radius: 5px;
   padding: 0.1em 0.4em;
 }
