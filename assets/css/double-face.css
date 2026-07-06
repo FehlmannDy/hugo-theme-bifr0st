@@ -181,7 +181,7 @@ body.mode-pro .df-toggle__thumb { transform: translateX(16px); }
 
 /* Inline code */
 .pagebody code:not(.chroma code) {
-  background: #343436;
+  background: #f0f0f3;
   border-radius: 5px;
   padding: 0.1em 0.4em;
   color: #343436;
